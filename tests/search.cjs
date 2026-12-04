@@ -15,9 +15,9 @@ const samples = {
 async function stored(page) {
   return page.evaluate(async () => {
     const local = Object.fromEntries(Object.entries(localStorage));
-    if (!(await indexedDB.databases()).some(db => db.name === 'fox-judge-v1:rounds')) return {local, rounds: []};
+    if (!(await indexedDB.databases()).some(db => db.name === 'fox-judge-v2:rounds')) return {local, rounds: []};
     const db = await new Promise((ok, fail) => {
-      const req = indexedDB.open('fox-judge-v1:rounds'); req.onsuccess = () => ok(req.result); req.onerror = () => fail(req.error);
+      const req = indexedDB.open('fox-judge-v2:rounds'); req.onsuccess = () => ok(req.result); req.onerror = () => fail(req.error);
     });
     try {
       const rounds = await new Promise((ok, fail) => {
@@ -72,8 +72,12 @@ async function run() {
       });
     };
     await p.goto(home,{waitUntil:'networkidle'});
-    await visible('#experienceNotice'); assert.match(await txt('#experienceNotice'), /模拟/);
-    await click('#experienceNotice button'); await visible('#home');
+    await visible('#experienceNotice');
+    assert.match(await txt('#guideCount'), /第 1 步，共 3 步/);
+    assert.match(await txt('#experienceNotice'), /我是看山/);
+    await click('#guideNext'); await click('#guideNext');
+    assert.match(await txt('#experienceNotice'), /模拟/);
+    await click('#guideNext'); await visible('#home');
     const initial = await stored(p); assert.equal(initial.rounds.length,0);
     await click('#searchOpen');
     const preset = async q => { await p.getByRole('button',{name:`试搜「${q}」`,exact:true}).click(); await verifyResults(q); };

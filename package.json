@@ -1,6 +1,6 @@
 {
   "name": "boyun-jianshan",
-  "version": "0.1.0-rc.2",
+  "version": "0.1.0-rc.3",
   "private": true,
   "scripts": {"test": "node tests/search.cjs"},
   "devDependencies": {"playwright": "1.64.1"}

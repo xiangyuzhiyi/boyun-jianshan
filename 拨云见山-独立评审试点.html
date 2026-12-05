@@ -131,7 +131,7 @@ details.notice p{margin:10px 0 0;border-left:2px solid #8a8a84;background:#fafaf
     <div class="stack">
       <div class="question-block"><h3 id="question-title"></h3><p id="question-summary"></p></div>
       <div class="source"><p class="source-label">模拟原文</p><ol id="source-lines"></ol></div>
-      <div class="action-row"><button id="seal" class="line-button" hidden>模拟到期并封存</button><button id="withdraw" class="line-button" hidden>撤回搜索提示</button></div>
+      <div class="action-row"><button id="seal" class="line-button" hidden>模拟到期并封存</button></div>
       <output id="verdict" class="verdict" hidden></output>
     </div>
   </section>
@@ -10154,11 +10154,10 @@ var db;
 var pilot;
 var reviewCard;
 var result;
-var withdrawn = false;
 var busy = false;
 var deadline;
 var lastQuery = $5.query.value;
-var actionIds = ["pass", "low", "dispute", "uncertain", "reset", "seal", "withdraw", "search"];
+var actionIds = ["pass", "low", "dispute", "uncertain", "reset", "seal", "search"];
 var scenarioIds = ["pass", "low", "dispute", "uncertain"];
 function setActiveScenario(active) {
   for (const id of scenarioIds) {
@@ -10176,19 +10175,18 @@ function renderState() {
   for (const id of actionIds) get(id).disabled = busy || !pilot;
   $5.phase.textContent = result ? "\u5DF2\u5C01\u5B58" : reviewCard ? reviewCard.open ? "\u6536\u7968\u4E2D" : "\u5DF2\u622A\u6B62" : pilot ? "\u5F85\u6F14\u7EC3" : "\u6B63\u5728\u51C6\u5907";
   $5.seal.hidden = !reviewCard || Boolean(result);
-  $5.withdraw.hidden = result?.notice !== "published" || withdrawn;
   $5.verdict.hidden = !result?.tally;
   if (result?.tally) {
     const { yes, no, unsure, valid, sameEvidence } = result.tally;
     const total = result.tally.total ?? valid + unsure;
     const title = document.createElement("strong");
-    title.textContent = withdrawn ? "\u641C\u7D22\u63D0\u793A\u5DF2\u64A4\u56DE" : outcomes[result.status];
+    title.textContent = outcomes[result.status];
     const counts = document.createElement("p");
     counts.className = "counts";
     counts.textContent = `\u5171 ${total} \u7968\uFF1A\u6709\u6548 ${valid} \u7968\uFF08\u6709 ${yes}\uFF0F\u672A\u89C1 ${no}\uFF09\uFF0C\u65E0\u6CD5\u5224\u65AD ${unsure} \u7968\u3002\u540C\u4E00\u5904\u7EBF\u7D22 ${sameEvidence} \u7968\u3002`;
     $5.verdict.replaceChildren(title, counts);
   }
-  const progress = result ? result.notice === "published" && !withdrawn ? 3 : 2 : reviewCard ? 1 : 0;
+  const progress = result ? result.notice === "published" ? 3 : 2 : reviewCard ? 1 : 0;
   ["vote", "seal", "search"].forEach((step, index) => {
     const element = get(`step-${step}`);
     element.dataset.state = index < progress ? "done" : index === progress ? "now" : "next";
@@ -10264,7 +10262,6 @@ async function reset(silent = false) {
   pilot = void 0;
   reviewCard = void 0;
   result = void 0;
-  withdrawn = false;
   setActiveScenario(null);
   $5.query.value = lastQuery = "\u9676\u827A";
   assets ??= await loadDatabaseAssets();
@@ -10290,7 +10287,7 @@ async function settle(simulateExpiry) {
   } else if (result.status === "uncertain") {
     report("\u5DF2\u6807\u8BB0\u65E0\u6CD5\u5224\u65AD\uFF0C\u9898\u76EE\u4FDD\u7559\uFF0C\u641C\u7D22\u4E0D\u6302\u63D0\u793A\u3002");
   } else {
-    report(withdrawn ? "\u641C\u7D22\u5DF2\u5237\u65B0\u3002" : "\u5C01\u5B58\u5B8C\u6210\uFF0C\u53F3\u4FA7\u641C\u7D22\u5DF2\u66F4\u65B0\u3002");
+    report("\u5C01\u5B58\u5B8C\u6210\uFF0C\u53F3\u4FA7\u641C\u7D22\u5DF2\u66F4\u65B0\u3002");
   }
   await search();
 }
@@ -10331,11 +10328,6 @@ for (const line of sample.lines) {
   get("source-lines").append(row);
 }
 click("seal", () => settle(true));
-click("withdraw", async () => {
-  withdrawn = await pilot.withdraw();
-  await search();
-  if (withdrawn) report("\u5DF2\u64A4\u56DE\u3002\u56DE\u7B54\u4ECD\u53EF\u5728\u641C\u7D22\u4E2D\u67E5\u770B\u3002");
-});
 click("reset", reset);
 for (const [id, votes] of Object.entries(cases)) click(id, async () => {
   await reset();

@@ -39,32 +39,27 @@ h1{margin:0;font:700 clamp(44px,5.6vw,68px)/1.15 var(--song);letter-spacing:.035
 .ink-button:disabled,.line-button:disabled{background:#eee;border-color:var(--rule);color:var(--gray)}
 .text-button{border:0;background:none;padding:8px 4px;min-height:42px;margin-left:auto;color:var(--text);font-size:13px;text-decoration:underline;text-underline-offset:4px}
 .text-button:hover:not(:disabled){color:var(--ink)}
-.trace{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;list-style:none;margin:18px 0 24px;padding:0;border-top:1px solid var(--line)}
+.trace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;margin:18px 0 24px;padding:0;border-top:1px solid var(--line)}
 .trace li{padding:10px 12px 0 0;color:var(--muted);font-size:12px}
 .trace li span{display:block;margin-bottom:3px;color:#8a8781;font-size:11px;letter-spacing:.12em}
 .trace li[data-state=now]{border-top:2px solid var(--ink);margin-top:-1px;color:var(--ink);font-weight:650}
 .trace li[data-state=done]{border-top:1px solid var(--ink);margin-top:-1px;color:var(--text)}
 .trace li[data-state=now] span,.trace li[data-state=done] span{color:var(--text)}
-.pilot-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.pilot-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4.5vw,56px);align-items:start}
+@media(min-width:981px){.pilot-grid>section:first-child{position:sticky;top:24px}}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:9px;margin-bottom:20px}
 .section-head h2{margin:0;font:700 clamp(28px,3.2vw,40px)/1.2 var(--song);letter-spacing:.03em}
 .phase{color:var(--muted);font-size:12px;white-space:nowrap}
 .stack{display:grid;gap:16px}
 .question-block h3{margin:0;font:700 clamp(22px,2.2vw,27px)/1.45 var(--song)}
 .question-block p{margin:8px 0 0;color:var(--text);font-size:14px;line-height:1.7}
-#admit,#submit-vote{justify-self:start}
-#ballot{margin-top:4px}
 .field-label{display:grid;gap:6px;font-size:13px;font-weight:650}
 select,input[type=number],input[type=search],textarea{width:100%;min-width:0;border:1px solid #9d9a94;border-radius:2px;background:var(--paper);font-size:15px}
 select,input[type=number],input[type=search]{height:46px;padding:0 10px}
 textarea{padding:8px 10px;resize:vertical;line-height:1.6}
 input[type=radio],input[type=checkbox]{width:auto;accent-color:var(--ink)}
-fieldset{margin:0;padding:0;border:0;min-width:0}
-legend{padding:0;font-size:13px;font-weight:650}
-.choice{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #ecebe8;font-size:14px}
-.choice:last-of-type{border-bottom:0}
-.source{border-left:2px solid #8a8a84;background:#fafaf8;padding:10px 14px}
-.source summary{cursor:pointer;font-size:14px;font-weight:650}
+.source{border-left:2px solid #8a8a84;background:#fafaf8;padding:12px 14px}
+.source-label{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--text)}
 .source ol{margin:8px 0 0;padding-left:1.4rem}
 .source li{margin:4px 0;color:var(--text);font-size:14px;line-height:1.7}
 .action-row{display:flex;flex-wrap:wrap;gap:10px}
@@ -81,7 +76,7 @@ legend{padding:0;font-size:13px;font-weight:650}
 .search-row .ink-button{min-height:48px;border-radius:0 2px 2px 0;padding:0 18px}
 .search-status{min-height:1.2em;color:var(--muted);font-size:12px}
 .results{display:grid}
-.result{border-bottom:1px solid var(--line);padding:18px 0 16px}
+.result{border-bottom:1px solid var(--line);padding:16px 0 14px}
 .result h3{margin:0;font:700 clamp(19px,1.9vw,23px)/1.45 var(--song);overflow-wrap:anywhere}
 .result p{margin:6px 0 0;color:var(--text);font-size:14px;line-height:1.75}
 .result a{display:inline-flex;align-items:center;gap:4px;margin-top:8px;color:var(--text);font-size:13px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -125,10 +120,9 @@ details.notice p{margin:10px 0 0;border-left:2px solid #8a8a84;background:#fafaf
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 
 <ol class="trace" aria-label="试点进度">
-  <li id="step-admit"><span>01</span>入选</li>
-  <li id="step-vote"><span>02</span>独立投票</li>
-  <li id="step-seal"><span>03</span>到期封存</li>
-  <li id="step-search"><span>04</span>搜索提示</li>
+  <li id="step-vote"><span>01</span>演练投票</li>
+  <li id="step-seal"><span>02</span>到期封存</li>
+  <li id="step-search"><span>03</span>搜索提示</li>
 </ol>
 
 <main class="pilot-grid">
@@ -136,24 +130,7 @@ details.notice p{margin:10px 0 0;border-left:2px solid #8a8a84;background:#fafaf
     <div class="section-head"><h2 id="review-title">狐审团</h2><span id="phase" class="phase">正在准备</span></div>
     <div class="stack">
       <div class="question-block"><h3 id="question-title"></h3><p id="question-summary"></p></div>
-      <button id="admit" class="ink-button" disabled>收录测试回答</button>
-      <form id="ballot" class="stack" hidden>
-        <label class="field-label">测试身份<select id="reviewer" name="reviewer"></select></label>
-        <details class="source" id="source"><summary>查看模拟原文</summary><ol id="source-lines"></ol></details>
-        <fieldset id="choices">
-          <legend>你看到了明确的推广线索吗？</legend>
-          <label class="choice"><input required type="radio" name="decision" value="yes">有明确推广线索</label>
-          <label class="choice"><input type="radio" name="decision" value="no">未见明确推广线索</label>
-          <label class="choice"><input type="radio" name="decision" value="unsure">无法判断</label>
-        </fieldset>
-        <div id="evidence-fields" class="stack" hidden>
-          <label class="field-label">线索类型<select id="kind"><option value="">请选择</option><option value="registration">报名</option><option value="purchase">购买</option><option value="contact">联系</option><option value="consultation">咨询</option></select></label>
-          <label class="field-label">原文行号<input id="line" type="number" min="1" max="3" step="1" inputmode="numeric"></label>
-          <label class="field-label">对应摘句<textarea id="quote" rows="2" maxlength="120"></textarea></label>
-        </div>
-        <label id="abstain" class="field-label" hidden>原因<select id="reason"><option value="insufficient">上下文不足</option><option value="unavailable">原文打不开</option><option value="ambiguous">线索有歧义</option></select></label>
-        <button id="submit-vote" class="ink-button">提交判断</button>
-      </form>
+      <div class="source"><p class="source-label">模拟原文</p><ol id="source-lines"></ol></div>
       <div class="action-row"><button id="seal" class="line-button" hidden>模拟到期并封存</button><button id="withdraw" class="line-button" hidden>撤回搜索提示</button></div>
       <output id="verdict" class="verdict" hidden></output>
     </div>
@@ -10173,28 +10150,15 @@ var outcomes = {
   insufficient_evidence: "\u540C\u4E00\u5904\u7EBF\u7D22\u7684\u8BC1\u636E\u4E0D\u8DB3\uFF0C\u53EA\u5F52\u6863",
   uncertain: "\u591A\u6570\u65E0\u6CD5\u5224\u65AD\uFF0C\u4FDD\u7559\u9898\u5E93\u5E76\u6807\u8BB0"
 };
-var voteMessages = {
-  accepted: "\u5224\u65AD\u5DF2\u4FDD\u5B58\u3002",
-  duplicate: "\u8FD9\u4E00\u8EAB\u4EFD\u5DF2\u7ECF\u6295\u8FC7\u3002\u91CD\u590D\u7968\u672A\u8BA1\u3002",
-  closed: "\u672C\u9898\u5DF2\u7ECF\u622A\u6B62\u3002",
-  open_source_first: "\u5148\u6253\u5F00\u6A21\u62DF\u539F\u6587\uFF0C\u518D\u63D0\u4EA4\u8FD9\u9879\u5224\u65AD\u3002",
-  invalid_choice: "\u8BF7\u9009\u62E9\u4E00\u9879\u5224\u65AD\u3002",
-  invalid_evidence: "\u8BF7\u586B\u5199\u7EBF\u7D22\u7C7B\u578B\u3001\u884C\u53F7\u548C\u8BE5\u884C\u51FA\u73B0\u7684\u6458\u53E5\u3002",
-  invalid_reason: "\u8BF7\u9009\u62E9\u65E0\u6CD5\u5224\u65AD\u7684\u539F\u56E0\u3002",
-  not_admitted: "\u5148\u6536\u5F55\u8FD9\u6761\u6D4B\u8BD5\u56DE\u7B54\u3002",
-  not_assigned: "\u5F53\u524D\u8EAB\u4EFD\u6CA1\u6709\u672C\u9898\u7684\u8BC4\u5BA1\u8D44\u683C\u3002"
-};
 var db;
 var pilot;
 var reviewCard;
 var result;
 var withdrawn = false;
-var sawVote = false;
 var busy = false;
 var deadline;
 var lastQuery = $5.query.value;
-var opened = /* @__PURE__ */ new Set();
-var actionIds = ["pass", "low", "dispute", "uncertain", "reset", "admit", "seal", "withdraw", "submit-vote", "search"];
+var actionIds = ["pass", "low", "dispute", "uncertain", "reset", "seal", "withdraw", "search"];
 var scenarioIds = ["pass", "low", "dispute", "uncertain"];
 function setActiveScenario(active) {
   for (const id of scenarioIds) {
@@ -10210,11 +10174,7 @@ function report(text, error = false) {
 }
 function renderState() {
   for (const id of actionIds) get(id).disabled = busy || !pilot;
-  $5.reviewer.disabled = busy;
-  $5.choices.disabled = busy;
-  $5.phase.textContent = result ? "\u5DF2\u5C01\u5B58" : reviewCard ? reviewCard.open ? "\u6536\u7968\u4E2D" : "\u5DF2\u622A\u6B62" : pilot ? "\u5F85\u6536\u5F55" : "\u6B63\u5728\u51C6\u5907";
-  $5.admit.hidden = Boolean(reviewCard);
-  $5.ballot.hidden = !reviewCard?.open || Boolean(result);
+  $5.phase.textContent = result ? "\u5DF2\u5C01\u5B58" : reviewCard ? reviewCard.open ? "\u6536\u7968\u4E2D" : "\u5DF2\u622A\u6B62" : pilot ? "\u5F85\u6F14\u7EC3" : "\u6B63\u5728\u51C6\u5907";
   $5.seal.hidden = !reviewCard || Boolean(result);
   $5.withdraw.hidden = result?.notice !== "published" || withdrawn;
   $5.verdict.hidden = !result?.tally;
@@ -10228,10 +10188,10 @@ function renderState() {
     counts.textContent = `\u5171 ${total} \u7968\uFF1A\u6709\u6548 ${valid} \u7968\uFF08\u6709 ${yes}\uFF0F\u672A\u89C1 ${no}\uFF09\uFF0C\u65E0\u6CD5\u5224\u65AD ${unsure} \u7968\u3002\u540C\u4E00\u5904\u7EBF\u7D22 ${sameEvidence} \u7968\u3002`;
     $5.verdict.replaceChildren(title, counts);
   }
-  const progress = result?.notice === "published" && !withdrawn ? 3 : result ? 2 : reviewCard ? 1 : 0;
-  ["admit", "vote", "seal", "search"].forEach((step, index) => {
+  const progress = result ? result.notice === "published" && !withdrawn ? 3 : 2 : reviewCard ? 1 : 0;
+  ["vote", "seal", "search"].forEach((step, index) => {
     const element = get(`step-${step}`);
-    element.dataset.state = index < progress || step === "vote" && sawVote ? "done" : index === progress ? "now" : "next";
+    element.dataset.state = index < progress ? "done" : index === progress ? "now" : "next";
     if (index === progress) element.setAttribute("aria-current", "step");
     else element.removeAttribute("aria-current");
   });
@@ -10278,18 +10238,6 @@ async function search() {
     $5.results.append(empty);
   }
 }
-function choicesChanged() {
-  const choice = new FormData($5.ballot).get("decision");
-  get("evidence-fields").hidden = choice !== "yes";
-  $5.abstain.hidden = choice !== "unsure";
-  for (const id of ["kind", "line", "quote"]) get(id).required = choice === "yes";
-}
-function resetBallot(reviewer = $5.reviewer.value) {
-  $5.ballot.reset();
-  $5.reviewer.value = reviewer;
-  $5.source.open = false;
-  choicesChanged();
-}
 async function loadDatabaseAssets() {
   const assets2 = JSON.parse(get("pglite-assets").textContent);
   async function asset(encoded) {
@@ -10316,11 +10264,8 @@ async function reset(silent = false) {
   pilot = void 0;
   reviewCard = void 0;
   result = void 0;
-  sawVote = false;
   withdrawn = false;
-  opened.clear();
   setActiveScenario(null);
-  resetBallot("reviewer-1");
   $5.query.value = lastQuery = "\u9676\u827A";
   assets ??= await loadDatabaseAssets();
   db = await We2.create(assets.options);
@@ -10385,52 +10330,6 @@ for (const line of sample.lines) {
   row.textContent = line;
   get("source-lines").append(row);
 }
-for (let n3 = 1; n3 <= 6; n3 += 1) $5.reviewer.add(new Option(`\u6D4B\u8BD5\u8BC4\u5BA1 ${n3}`, `reviewer-${n3}`));
-$5.source.querySelector("summary").addEventListener("click", () => {
-  if (!$5.source.open) {
-    opened.add($5.reviewer.value);
-    report("\u5DF2\u5C55\u5F00\u6A21\u62DF\u539F\u6587\uFF0C\u53EF\u4EE5\u6838\u5BF9\u7EBF\u7D22\u3002");
-  }
-});
-$5.reviewer.addEventListener("change", () => {
-  resetBallot();
-  report(`\u5DF2\u5207\u6362\u6D4B\u8BD5\u8EAB\u4EFD\uFF1A${$5.reviewer.selectedOptions[0].textContent}\u3002`);
-});
-$5.choices.addEventListener("change", () => {
-  choicesChanged();
-  const choice = new FormData($5.ballot).get("decision");
-  report(choice === "yes" ? "\u5DF2\u9009\u62E9\u300C\u6709\u660E\u786E\u63A8\u5E7F\u7EBF\u7D22\u300D\uFF0C\u8BF7\u586B\u5199\u884C\u53F7\u4E0E\u6458\u53E5\u3002" : choice === "no" ? "\u5DF2\u9009\u62E9\u300C\u672A\u89C1\u660E\u786E\u63A8\u5E7F\u7EBF\u7D22\u300D\uFF0C\u53EF\u76F4\u63A5\u63D0\u4EA4\u3002" : "\u5DF2\u9009\u62E9\u300C\u65E0\u6CD5\u5224\u65AD\u300D\uFF0C\u53EF\u9009\u539F\u56E0\u540E\u63D0\u4EA4\u3002");
-});
-click("admit", async () => {
-  setActiveScenario(null);
-  await pilot.admit();
-  reviewCard = await pilot.reviewCard();
-  armDeadline();
-  report("\u5DF2\u5B8C\u6210\u6A21\u62DF AI \u521D\u7B5B\uFF0C\u53EF\u4EE5\u72EC\u7ACB\u6295\u7968\u3002");
-  await search();
-});
-$5.ballot.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const form = new FormData($5.ballot);
-  const reviewer = form.get("reviewer");
-  const vote = {
-    decision: form.get("decision"),
-    openedSource: opened.has(reviewer),
-    kind: $5.kind.value,
-    line: $5.line.value ? Number($5.line.value) : null,
-    quote: $5.quote.value,
-    reason: $5.reason.value
-  };
-  void run2(async () => {
-    const status = await pilot.vote(reviewer, vote);
-    if (status === "closed") await settle(false);
-    if (status === "accepted") {
-      sawVote = true;
-      resetBallot();
-    }
-    report(voteMessages[status], status !== "accepted");
-  });
-});
 click("seal", () => settle(true));
 click("withdraw", async () => {
   withdrawn = await pilot.withdraw();
@@ -10447,7 +10346,6 @@ for (const [id, votes] of Object.entries(cases)) click(id, async () => {
     const status = await pilot.vote(`reviewer-${index + 1}`, vote);
     if (status !== "accepted") throw new Error(`Scenario vote: ${status}`);
   }
-  sawVote = true;
   if (id === "pass" && await pilot.vote("reviewer-1", noVote) !== "duplicate") throw new Error("Duplicate vote accepted");
   await settle(true);
   if (id === "pass") report("\u91CD\u590D\u7968\u5DF2\u62E6\u622A\u3002\u8FBE\u6807\u63D0\u793A\u5DF2\u8FDB\u5165\u641C\u7D22\u3002");

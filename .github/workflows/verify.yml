@@ -24,4 +24,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - name: Verify release build
+        shell: bash
+        run: |
+          if ! output=$(npm run verify:release 2>&1); then
+            printf '%s\n' "$output"
+            output=${output//%/%25}
+            output=${output//$'\r'/%0D}
+            output=${output//$'\n'/%0A}
+            printf '::error title=Release build failed::%s\n' "$output"
+            exit 1
+          fi
+          printf '%s\n' "$output"
+      - name: Test search API
+        run: node --test tests/api.test.cjs
+      - name: Test main page and downloads
+        run: node tests/search.cjs
+      - name: Test offline review pilot
+        run: node tests/pilot.mjs

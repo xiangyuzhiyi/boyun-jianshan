@@ -1,0 +1,15 @@
+
+#result[data-backtrack] .result-head{align-items:flex-start;flex-wrap:nowrap}
+#result[data-backtrack] #resultHeading{font:700 clamp(20px,1.7vw,26px)/1.35 var(--song);overflow-wrap:anywhere}
+#result[data-backtrack] .sample{flex:none}
+@media(min-width:821px){#result #bottomRow{justify-content:flex-end}#result #bottomRow #verifySource{order:0}}
+@media(min-width:821px) and (max-height:800px){
+ #settlement{padding-top:clamp(20px,3vh,26px)}
+ #result{padding:20px 24px}
+ #result .my-choice{margin-top:10px}
+ #result .vote-share{margin-top:14px;padding-top:12px}
+ #result .bars{gap:4px;margin-top:7px}
+ #result .bar{min-height:34px}
+ #result .comparison{margin-top:12px;padding:9px 12px}
+ #result .bottom-row{margin-top:14px}
+}

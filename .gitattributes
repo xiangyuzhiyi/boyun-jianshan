@@ -1,5 +1,11 @@
 index.html -text
 拨云见山-独立评审试点.html -text
+.gitignore text eol=lf
 *.md text eol=lf
 *.cjs text eol=lf
 *.json text eol=lf
+src/** text eol=lf
+server/** text eol=lf
+scripts/** text eol=lf
+*.mjs text eol=lf
+*.yml text eol=lf

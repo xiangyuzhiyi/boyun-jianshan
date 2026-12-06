@@ -1,0 +1,29 @@
+
+@media(min-width:821px){
+ #round{--settlement-columns:minmax(0,1fr) minmax(0,1.33fr);--settlement-gap:clamp(28px,4.8vw,69px)}
+ #settlement,#round:has(#settlement:not(.hidden))>#feedbackNav{grid-template-columns:var(--settlement-columns);column-gap:var(--settlement-gap)}
+}
+#discussion #commentList:empty{display:none}
+#discussion #commentEmpty:not([hidden]){display:grid;place-items:center;text-align:center;margin:0;min-height:3rem}
+@media(min-width:821px) and (min-height:440px){
+ #discussion #commentEmpty:not([hidden]){flex:1 1 0;min-height:0}
+ #round:not(.hidden):has(#settlement:not(.hidden))>#feedbackBody{display:flex;flex-direction:column;overflow:hidden}
+ #feedbackBody>#readbackHeading:not([hidden]){flex:0 1 auto;min-height:0;max-height:22%;overflow:auto;margin-top:6px}
+ #feedbackBody #settlement{box-sizing:border-box;flex:1 1 0;min-height:0;padding:18px 0 12px;align-items:stretch}
+ #settlement>.result-column{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ #settlement>#discussion{min-height:0;gap:10px;padding-top:14px}
+ #discussion .discussion-stream{display:flex;flex-direction:column;min-height:0;flex:1}
+ #discussion .discussion-title,#commentSeedNote,#commentEmpty,#commentForm{flex:none}
+ #discussion #commentList{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:6px}
+ #commentList:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+ #commentList::-webkit-scrollbar{width:6px}#commentList::-webkit-scrollbar-thumb{border-radius:4px;background:#919191}
+ #commentText{max-height:clamp(88px,16dvh,154px)}
+}
+@media(min-width:821px) and (min-height:440px) and (max-height:650px){
+ #feedbackBody #settlement{padding:8px 0}#settlement>#discussion{padding-top:4px;gap:5px}
+ #commentForm{padding:6px 12px}#commentForm .compose-actions{margin-top:3px}
+ #commentForm #commentText{height:52px;min-height:48px;max-height:60px}
+ #feedbackBody>#readbackHeading:not([hidden]){max-height:14%}
+}
+/* Very short or single-column viewports keep page scrolling; long threads still have their own bounded region. */
+@media(max-width:820px),(max-height:439px){#discussion #commentList{max-height: min(52dvh,440px);overflow-y:auto;scrollbar-gutter:stable}}

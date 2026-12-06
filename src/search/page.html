@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <style>@@TEXT(search/reading.css)@@</style>
+  <title>山间寻答 · 独立搜索体验稿</title>
+</head>
+<body>
+  <div class="sheet">
+    <header class="topbar">
+      <span class="wordmark">拨云见山</span>
+    </header>
+    <main class="spread">
+      <section class="search-panel" aria-labelledby="search-title">
+        <h1 id="search-title">山间寻答</h1>
+        <p class="intro">从一个话题，寻到值得读的回答。</p>
+        <form id="search-form" role="search">
+          <label for="query">想了解什么</label>
+          <div class="search-row">
+            <input id="query" name="query" type="search" maxlength="120" placeholder="输入任意话题" autocomplete="off" required>
+            <button id="search-button" type="submit">搜索</button>
+          </div>
+        </form>
+        <div class="shortcuts" aria-label="试搜话题">
+          <button type="button" data-query="化妆品">化妆品</button>
+          <button type="button" data-query="家居装修">家居装修</button>
+        </div>
+        <img class="detective" src="@@ASSET(image/png,512e7cf2e77a37f1.png)@@" alt="刘看山举着放大镜" width="210" height="256">
+      </section>
+      <section class="results" aria-label="搜索结果" aria-busy="false" data-mode="idle">
+        <div id="results-head" class="results-head">
+          <h2 id="results-title"></h2>
+          <div class="head-meta">
+            <span id="head-status" class="head-status small" role="status" aria-live="polite" hidden></span>
+            <span id="result-count" class="small"></span>
+          </div>
+        </div>
+        <div class="results-body">
+          <p id="feedback" class="feedback" role="status" aria-live="polite">正在检查接入状态。</p>
+          <div id="idle-guide" class="idle-guide" hidden>
+            <p class="idle-sub">输入任意话题实时检索知乎内容，或直接点选下方专题查看示例</p>
+            <div class="idle-cards">
+              <button type="button" class="idle-card" data-query="化妆品">
+                <span class="idle-card-head">
+                  <strong>化妆品</strong>
+                  <span class="idle-card-go">点击体验 →</span>
+                </span>
+                <span class="idle-card-desc">「模拟推广提示」「有争议」+ 实时结果</span>
+              </button>
+              <button type="button" class="idle-card" data-query="家居装修">
+                <span class="idle-card-head">
+                  <strong>家居装修</strong>
+                  <span class="idle-card-go">点击体验 →</span>
+                </span>
+                <span class="idle-card-desc">「模拟推广提示」+ 装修问答 AI 初筛</span>
+              </button>
+            </div>
+          </div>
+          <div id="setup" class="setup" hidden>
+            <h3>接入状态</h3>
+            <ul id="gaps"><li>正在读取本机服务配置。</li></ul>
+            <p class="small">知乎搜索权限须用有效凭证实测。实时结果会在接入就绪后显示。</p>
+            <a id="local-link" href="http://127.0.0.1:4318" hidden>打开本机交互预览</a>
+          </div>
+          <div id="skeleton" class="skeleton" hidden aria-hidden="true">
+            <div class="skeleton-card"><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div>
+            <div class="skeleton-card"><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div>
+            <div class="skeleton-card"><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div>
+          </div>
+          <div id="result-list"></div>
+          <p id="empty" class="empty" hidden></p>
+          <p id="provenance" class="small provenance" hidden></p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module">@@TEXT(search/search.js)@@</script>
+</body>
+</html>

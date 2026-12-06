@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>拨云见山 · 评委体验版</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src data: https://fox-review-test-d6fzv5mha3a1c52e-1524886985.ap-shanghai.app.tcloudbase.com/boyun-search-api/ https://fox-review-test-d6fzv5mha3a1c52e-1524886985.ap-shanghai.app.tcloudbase.com/boyun-search-api/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<style id="merged-ink-style">@@TEXT(judge/theme.css)@@</style>
+<style id="fox-contest-round-ux-v3">@@TEXT(judge/round-layout.css)@@</style>
+<style>@@TEXT(judge/home.css)@@</style><style>@@TEXT(judge/home-text.css)@@</style>
+<style>@@TEXT(judge/header.css)@@</style><style>@@TEXT(judge/entry-layout.css)@@</style><style>@@TEXT(judge/guide-layout.css)@@</style><style>@@TEXT(judge/guide-dialog.css)@@</style>
+<style>@@TEXT(judge/guide-figures.css)@@</style>
+<style>@@TEXT(judge/guide-last-step.css)@@</style>
+<style id="live-search-integration">@@TEXT(judge/search-layout.css)@@</style>
+</head>
+<body>
+<dialog id="effectDialog" class="ink-dialog" aria-labelledby="effectsTitle" aria-describedby="effectsHint"><h2 id="effectsTitle">显示设置</h2><label for="effectInk">鼠标墨痕<input id="effectInk" type="checkbox" checked></label><label for="effectPet">作答桌宠动态<input id="effectPet" type="checkbox" checked></label><p id="effectsHint" role="status">移动鼠标试墨，无需按键。</p><p id="petModeHint" role="status">进入狐审团的未提交题目即可看到桌宠。</p><form method="dialog"><button id="effectClose" class="line-button" type="submit">完成</button></form></dialog><dialog id="experienceNotice" class="experience-notice ink-dialog guide-dialog" aria-labelledby="guideTitle1">
+ <div class="guide-grid">
+  <figure class="guide-figure"><img data-fig="0" src="@@ASSET(image/webp,0c3ad4b786f423df.webp)@@" data-gif="@@ASSET(image/webp,31570b33d44cf299.webp)@@" data-still="@@ASSET(image/webp,0c3ad4b786f423df.webp)@@" data-hold="4100" alt="刘看山挥手" draggable="false"><img data-fig="1" src="@@ASSET(image/webp,4999b9b7cb46a1cf.webp)@@" alt="刘看山拿放大镜" draggable="false" hidden><img data-fig="2" src="@@ASSET(image/webp,83d9cb95de266023.webp)@@" data-gif="@@ASSET(image/webp,527f47a1a317d6d7.webp)@@" data-still="@@ASSET(image/webp,83d9cb95de266023.webp)@@" data-hold="6300" alt="刘看山用电脑" draggable="false" hidden></figure>
+  <div class="guide-copy">
+   <p class="guide-meta" id="guideCount">第 1 步，共 3 步</p>
+   <section class="guide-panel">
+    <h2 id="guideTitle1" tabindex="-1">我是看山，先带你认路</h2>
+    <p>这里有两个入口。<b>狐审团</b>读真实回答、做判断；<b>山间寻答</b>看这些判断在搜索里怎么提示。</p>
+   </section>
+   <section class="guide-panel" hidden>
+    <h2 id="guideTitle2" tabindex="-1">狐审团，一轮十五道</h2>
+    <p>每题三选，答完能看本题结算和评论，也能翻回上一题对照原文。</p>
+   </section>
+   <section class="guide-panel" hidden>
+    <h2 id="guideTitle3" tabindex="-1">票比和评论都是演示</h2>
+    <p>题目来自真实知乎回答；票比与评论为模拟数据。作答只存在当前浏览器，不上传。</p>
+    <p class="guide-hint">想再看规则，点右上角「体验说明」随时打开。</p>
+   </section>
+   <div class="guide-foot">
+    <button class="guide-skip" id="guideSkip" type="button">跳过</button>
+    <div class="guide-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="guide-nav">
+     <button class="line-button" id="guidePrev" type="button" hidden>上一步</button>
+     <button class="ink-button" id="guideNext" type="button" autofocus>下一步</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</dialog>
+
+<!--
+ 插画：《一爪拨云》黑墨白纸 V5，AI 重绘；V6 修去两处线头，V7 修顺胸前小爪。插画等比显示，未裁切或添加滤镜。
+ 向导：参考二维刘看山形象，与山水同图生成。仅供本地视觉评审；改编素材的正式使用范围待核。
+-->
+
+<dialog id="shareDialog" class="share-dialog" aria-labelledby="shareTitle" aria-describedby="shareNote">
+<header class="share-head"><h2 id="shareTitle">分享完成卡</h2><form method="dialog"><button class="back-button" type="submit" autofocus>关闭</button></form></header>
+<div class="share-layout">
+<figure class="share-art"><img id="shareImage" width="1080" height="1350" alt="狐审团完成卡"></figure>
+<div>
+<div class="share-actions"><a id="saveShareCard" class="share-save ink-button" aria-disabled="true">保存图片</a><button id="copyShare" class="line-button" type="button" aria-controls="shareManual" aria-expanded="false">复制配文</button></div>
+<p id="shareNote" class="share-note">卡片只展示本轮日期和完成题数。</p>
+<p id="shareImageStatus" class="share-status" role="status"></p>
+<p id="copyStatus" class="share-status" role="status"></p>
+<div id="shareManual" class="share-manual" hidden><label class="field-label" for="sharePreview">分享配文</label><textarea class="share-preview" id="sharePreview" rows="3" readonly></textarea></div>
+</div>
+</div>
+</dialog>
+<main class="shell">
+<header class="topbar">
+ <div class="identity" id="siteIdentity"><span class="wordmark">拨云见山</span><span class="identity-mode" id="activeModule">狐审团</span></div>
+ <div class="top-actions">
+<a id="livePilotLink" href="拨云见山-独立评审试点.html" target="_blank" rel="noopener">评审试点</a>
+  <button class="ink-link" id="effectOpen" type="button" aria-haspopup="dialog" aria-controls="effectDialog">显示设置</button>
+  <button class="ink-link" id="inkNoticeOpen" type="button" aria-haspopup="dialog">体验说明</button>
+  <button class="back-button" id="loadingSearch" type="button" hidden>山间寻答</button>
+  <button class="back-button hidden" id="back" type="button">上一题</button>
+  <button class="back-button" id="openEarlySummary" type="button" hidden>提前查看小结</button>
+  <button class="back-button" id="returnToSummary" type="button" hidden>返回小结</button>
+  <button class="back-button hidden" id="goHome" type="button">回首页</button>
+ </div>
+</header>
+
+<section id="home" class="ink-home" aria-labelledby="homeTitle">
+ <div class="ink-stage">
+  <div class="ink-intro">
+   <h1 id="homeTitle" tabindex="-1">拨云见山</h1>
+   <p class="ink-copy">读知乎原文，辨认推广线索。<br>再看看这些线索在搜索中如何提示。</p>
+   <div class="ink-routes" role="group" aria-label="体验入口">
+    <div class="ink-route"><button id="openGame" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5zM8 9h4m-4 3h4"/></svg>狐审团</button></div>
+    <div class="ink-route"><button id="searchOpen" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.5"/><path d="m12 12 4 4"/></svg>山间寻答</button></div>
+   </div>
+   <p id="homeStatus" role="status"></p>
+  </div>
+  <figure class="ink-art" data-guide-slot="entry" aria-hidden="true"><img id="inkMountain" class="ink-landscape" src="@@ASSET(image/png,66ad82f070da8cc2.png)@@" alt="刘看山立在湖石上，伸爪拨开右侧云雾，露出远山。" width="1536" height="1024" draggable="false"></figure>
+ </div>
+</section>
+
+<section id="loadingScreen" class="wait-canvas hidden" aria-labelledby="loadingTitle" aria-busy="true">
+ <div class="wait-scene">
+  <figure class="wait-guide" id="loadingGuide" data-guide-slot="loading" aria-hidden="true"><img id="loadingPet" width="470" height="550" alt=""></figure>
+  <div class="wait-status"><div role="status" aria-atomic="true"><h1 id="loadingTitle" tabindex="-1">正在载入狐审团</h1><p id="loadingDetail">正在读取当前浏览器的今日进度。</p></div>
+   <div class="loading-stroke" aria-hidden="true"><span></span></div>
+  </div>
+ </div>
+</section>
+<section id="round" class="hidden" aria-label="狐审团">
+ <div class="round-header">
+  <p class="round-position" id="stepLabel"></p>
+  <div class="trail" id="progress" aria-hidden="true"></div>
+  <p class="counter" id="roundProgress" aria-live="polite"></p>
+ </div>
+ <div class="spread question-layout" id="draftScreen">
+  <div class="case-panel reading">
+   <p class="topic" id="topic"></p><h1 class="question-title" id="title" tabindex="-1"></h1>
+   <article class="excerpt" aria-labelledby="excerptTitle">
+    <div class="excerpt-head"><h2 id="excerptTitle">内容预览</h2><p>根据知乎开放平台摘要整理</p></div>
+    <p class="excerpt-text" id="answerText"></p>
+    <a class="ink-button source-link" id="source" target="_blank" rel="noopener noreferrer" aria-describedby="sourceNote">打开知乎原文核对<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5h6v6m0-6-7.5 7.5M8 5H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"/></svg></a>
+    <p class="source-note" id="sourceNote">新标签页打开；访问受限时，登录知乎后重试。</p>
+   </article>
+   
+<img class="desk-pet" data-guide-slot="question" src="@@ASSET(image/png,e792e708e9d3ae88.png)@@" width="180" height="260" alt="" aria-hidden="true" draggable="false">
+<div id="contestPetField" aria-hidden="true" hidden><div id="contestPet"><div class="pet-art-frame"><img data-pose="still" alt="" draggable="false"><img data-pose="walk" data-src="@@ASSET(image/webp,0e5088d6452a1bb4.webp)@@" alt="" draggable="false"><img data-pose="computer" data-src="@@ASSET(image/gif,b662a6beaa719914.gif)@@" alt="" draggable="false"><img data-pose="sleep" data-src="@@ASSET(image/gif,320034ea4a21a0f9.gif)@@" alt="" draggable="false"></div></div></div>
+  </div>
+  <div class="aside judgment-controls">
+   <h2 id="voteTitle">这条回答有明确推广线索吗？</h2>
+   <p class="vote-hint" id="voteHint">选「未见明确推广线索」会直接查看本题结果。</p>
+   <div class="options" id="options" role="group" aria-labelledby="voteTitle" aria-describedby="voteHint"></div>
+   <div id="branchReasonPanel" class="branch-extra" hidden>
+    <label class="branch-heading" for="branchReason">判断理由（必填）</label>
+    <p class="branch-tip" id="branchReasonHint">指出回答中哪句话或哪种做法让你看到推广线索。</p>
+    <textarea id="branchReason" rows="2" maxlength="500" required autocomplete="off" aria-describedby="branchReasonHint" placeholder="写下你看到的线索…"></textarea>
+   </div>
+   <div id="branchCausePanel" class="branch-extra" hidden><fieldset id="branchCauseBox"><legend class="branch-heading">为什么无法判断？（单选）</legend>
+    <div id="branchCauses"><label><input type="radio" name="branchCause" value="原文打不开">原文打不开</label><label><input type="radio" name="branchCause" value="上下文不足">上下文不足</label><label><input type="radio" name="branchCause" value="线索有歧义">线索有歧义</label></div>
+   </fieldset></div>
+   <button class="ink-button submit" id="submit" type="button" disabled>提交判断</button><p class="status hidden" id="roundStatus" role="status"></p>
+  </div>
+ </div>
+ <div id="feedbackBody"><div class="review-heading" id="readbackHeading" hidden>
+  <p class="review-meta" id="reviewTopic"></p><h1 class="review-title" id="reviewTitle"></h1>
+  <p class="review-excerpt"><strong>内容预览</strong><span id="reviewExcerpt"></span></p>
+ </div>
+ <div class="spread settlement hidden" id="settlement">
+  <div class="result-column">
+   <section class="result-sheet hidden" id="result" aria-labelledby="resultHeading" tabindex="-1">
+    <div class="result-head"><h2 id="resultHeading">本题结果</h2><span class="sample">演示数据</span></div>
+    <p class="my-choice" id="choiceResult"></p><p class="branch-readback" id="branchReadback" hidden></p>
+    <section class="vote-share" aria-labelledby="share-title">
+     <h3 id="share-title">模拟投票比例</h3><ul class="bars" id="bars"></ul>
+     <div class="comparison"><p id="majorityText"></p><p id="match"></p></div>
+    </section>
+   </section>
+   <div class="bottom-row hidden" id="bottomRow"><button class="ink-button" id="next" type="button">下一题</button><a class="back-button" id="verifySource" target="_blank" rel="noopener noreferrer" aria-label="打开知乎原文核对（新标签页）">打开知乎原文核对<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 3.5h6v6m0-6-7.5 7.5M8 5H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"/></svg></a></div>
+  </div>
+  
+<section class="comment-panel discussion discussion--side" id="discussion" aria-labelledby="commentTitle" aria-describedby="commentSeedNote">
+     <div class="discussion-stream">
+      <div class="discussion-title"><h2 id="commentTitle">本题评论</h2><button class="discussion-action comment-jump" id="commentJump" type="button">写评论</button></div>
+      <p class="comment-note" id="commentSeedNote">含预置评论，仅供演示。</p>
+      <ul class="comment-list" id="commentList" tabindex="0" aria-label="本题讨论"></ul>
+      <p class="comment-empty" id="commentEmpty" hidden>本题暂无评论。</p>
+     </div>
+     <form class="comment-compose" id="commentForm" autocomplete="off" aria-labelledby="composeTitle" novalidate>
+      <div class="compose-head"><h3 id="composeTitle">写评论</h3><p class="comment-note" id="commentNote">仅保存在当前浏览器</p></div>
+      <label for="commentText" class="comment-a11y">评论内容（最多 300 字）</label>
+      <textarea class="comment-field" id="commentText" rows="3" maxlength="300" placeholder="留下你的看法吧~" aria-describedby="commentNote commentError"></textarea>
+      <p class="comment-error" id="commentError" role="alert" hidden></p>
+      <div class="compose-actions"><span class="comment-count" id="commentCount" aria-hidden="true">0 / 300</span><button class="ink-button" type="submit">发表评论</button></div>
+     </form>
+     <form class="reply-editor" id="replyForm" autocomplete="off" novalidate hidden>
+      <label id="replyLabel" for="replyText">回复评论</label>
+      <textarea class="comment-field" id="replyText" rows="2" maxlength="300" placeholder="写下你的回复（最多 300 字）" aria-describedby="commentNote replyError"></textarea>
+      <p class="comment-error" id="replyError" role="alert" hidden></p>
+      <div class="compose-actions"><span class="comment-count" id="replyCount" aria-hidden="true">0 / 300</span><button class="discussion-action" id="cancelReply" type="button">取消</button><button class="ink-button" type="submit">发送回复</button></div>
+     </form>
+     <div class="comment-a11y" id="commentStatus" role="status"></div>
+     <template id="likeIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 10.5 12 4c.9-1.6 3-1 3 1v4h4.5c1 0 1.7 1 1.5 2l-1.5 7c-.2 1-1 1.5-2 1.5h-9zM4 10.5h4.5v9H4z"/></svg></template>
+    </section>
+
+ </div></div>
+ <nav id="feedbackNav" aria-label="核对原文与本轮导航"><div class="source-lane"></div><div class="next-lane"></div></nav>
+</section>
+
+<section id="done" class="summary-spread hidden" aria-labelledby="doneTitle">
+   <div class="summary-margin">
+    <h1 class="summary-title" id="doneTitle" tabindex="-1">本轮小结</h1>
+    <p class="completion"><strong class="completion-number" id="completedCount"></strong><span class="completion-unit">道题已完成</span></p>
+    <div class="share-entry"><button class="ink-button" id="continueRound" type="button" hidden>继续作答</button><button class="ink-button" id="openShareCard" type="button" aria-haspopup="dialog" aria-controls="shareDialog"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 8v7.5h-11V8m5.5 4V3m-3 3 3-3 3 3"/></svg>分享完成卡</button></div>
+    <section class="search-guide" id="summarySearchGuide" aria-labelledby="guideTitle" hidden>
+     <div><h2 id="guideTitle">山间寻答</h2><p>换到读者视角，看看搜索里怎么提示。</p><button class="guide-link" id="openSummarySearch" type="button">查看「化妆品」搜索结果<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button></div>
+     <img class="guide-pet" data-guide-slot="summary" aria-hidden="true" src="@@ASSET(image/webp,24906607ebf54579.webp)@@" width="705" height="859" alt="侦探刘看山">
+    </section>
+   </div>
+   <section class="record-index" aria-labelledby="recordTitle">
+    <header class="index-head"><h2 id="recordTitle">逐题回看</h2><p>按作答顺序</p></header>
+    <ol id="summaryList" class="record-list done-details" aria-label="本轮逐题记录"></ol>
+   </section>
+  </section>
+
+
+<section class="hidden live-search-screen" id="searchScreen" aria-label="山间寻答">
+  <iframe id="searchTitle" title="山间寻答实时搜索" tabindex="0"></iframe>
+</section>
+
+</main>
+<script>@@TEXT(judge/search-bridge.js)@@</script>
+
+<script>@@TEXT(judge/display-settings.js)@@</script><script type="application/json" id="questionBank">@@TEXT(judge/question-bank.json)@@</script>
+<script>@@TEXT(judge/round.js)@@</script>
+<canvas id="contestInkTrail" width="1" height="1" aria-hidden="true"></canvas>
+<script>@@TEXT(judge/ink-effects.js)@@</script><script>@@TEXT(judge/guide.js)@@</script>
+</body>
+</html>
+

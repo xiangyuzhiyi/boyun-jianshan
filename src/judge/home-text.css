@@ -1,0 +1,8 @@
+
+@media (min-width:821px) {
+  #draftScreen .reading {--reading-column:43rem;}
+  #draftScreen :is(.question-title,.excerpt) {max-width:var(--reading-column);}
+  #draftScreen .question-title {overflow-wrap:anywhere;text-align:justify;text-align-last:left;}
+  #draftScreen #source {display:flex;width:fit-content;margin-inline-start:auto;margin-inline-end:0;}
+  #draftScreen #sourceNote {text-align:right;}
+}

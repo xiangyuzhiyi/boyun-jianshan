@@ -5,7 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { chromium } = require(process.env.FOX_PLAYWRIGHT || 'playwright');
 const out = path.join(__dirname, '..', 'artifacts');
-const file = path.join(__dirname, '..', 'index.html');
+const file = path.join(__dirname, '..', 'dist', 'index.html');
 const home = 'http://127.0.0.1:53782/judge/';
 const api = 'https://fox-review-test-d6fzv5mha3a1c52e-1524886985.ap-shanghai.app.tcloudbase.com/boyun-search-api';
 const capture = process.argv.includes('--capture');
@@ -17,7 +17,7 @@ async function stored(page) {
 async function run() {
   if (capture) await fs.mkdir(out, { recursive: true });
   const html = await fs.readFile(file), hash = crypto.createHash('sha256').update(html).digest('hex');
-  const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--disable-background-networking'] });
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined, headless: true, args: ['--disable-background-networking'] });
   try {
     const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce', acceptDownloads: true });
     await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(home).origin });
@@ -139,9 +139,15 @@ async function run() {
     const titles = [];
     for (let i = 1; i <= 15; i++) {
       assert.match(await txt('#stepLabel'), new RegExp('第 ' + i + ' 题'));
-      titles.push(await txt('#title'));
+      const title = await txt('#title');
+      titles.push(title);
+      if (i === 14) assert.match(title, /DeepSeek.*API/i, 'DeepSeek API 联网搜索题排在第 14 位');
       await p.getByRole('button', { name: '未见明确推广线索', exact: true }).click();
       await visible('#settlement');
+      if (/铝代铜/.test(title)) {
+        assert.match(await txt('#majorityText'), /未见明确推广线索/);
+        assert.deepEqual((await l('#bars .bar-pct').allTextContents()).map(x => x.trim()), ['18%', '67%', '15%']);
+      }
       assert.match(await txt('#result'), /演示数据/);
       assert.match(await txt('#majorityText'), /模拟多数/);
       assert.match(await txt('#commentSeedNote'), /预置评论/);
@@ -188,7 +194,7 @@ async function run() {
     assert.deepEqual(errors, [], '页面与控制台无错误');
     assert.ok(apiCalls.includes('status') && apiCalls.includes('search'), '搜索接口经本地替身承接');
     if (capture && searchShot) await fs.writeFile(path.join(out, 'fox-search-fallback.png'), searchShot);
-    console.log(`通过：Edge ${browser.version()}；入口 SHA256 ${hash}；三步引导、双入口、搜索兜底三条与两条标签说明、原文替身、零题提前小结与 0 题分享卡、刷新续答、15 题整轮、1 题与 15 题分享卡实际下载 1080×1350（${shareBytes} 字节）、实际复制配文、1024 与 390 无溢出。观察请求：${visits.join('、')}；其他请求/页面错误：0。`);
+    console.log(`通过：${process.env.PLAYWRIGHT_CHANNEL || 'Chromium'} ${browser.version()}；入口 SHA256 ${hash}；三步引导、双入口、搜索兜底三条与两条标签说明、原文替身、零题提前小结与 0 题分享卡、刷新续答、15 题整轮、1 题与 15 题分享卡实际下载 1080×1350（${shareBytes} 字节）、实际复制配文、1024 与 390 无溢出。观察请求：${visits.join('、')}；其他请求/页面错误：0。`);
   } finally { await browser.close(); }
 }
 run().catch(e => { console.error(e); process.exitCode = 1; });

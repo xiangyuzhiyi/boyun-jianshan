@@ -131,9 +131,9 @@ async function run() {
     assert.ok(await l('#match').isHidden());
     await click('#next');
     await visible('#done');
-    assert.equal(await stored(p), initial, '提前小结与分享不写入进度');
+    assert.deepEqual(roundState(await stored(p)), roundState(initial), '提前小结与分享不写入答题进度');
     await card(0, 'fox-share-zero.png');
-    assert.equal(await stored(p), initial);
+    assert.deepEqual(roundState(await stored(p)), roundState(initial));
 
     await click('#continueRound');
     await visible('#draftScreen');

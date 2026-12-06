@@ -34,6 +34,7 @@ const verdict = () => page.textContent('#verdict');
 // 1. Qualified path: 2 matching + 1 no + 1 unsure, plus duplicate refusal.
 await page.click('#pass');
 await page.waitForFunction(() => document.getElementById('verdict').hidden === false, null, { timeout: 30000 });
+await page.waitForFunction(() => !document.getElementById('low').disabled);
 check('达标场景封存', (await verdict()).includes('达到测试提示门槛'), await verdict());
 check('达标需 5 张有效票', (await verdict()).includes('有效 5 票'), await verdict());
 check('达标后搜索显示提示', (await noticeCount()) === 1, `notice=${await noticeCount()}`);
@@ -46,6 +47,7 @@ check('进度走到搜索提示', ['done', 'now'].includes(await page.getAttribu
 // 3. Low turnout archives without a notice.
 await page.click('#low');
 await page.waitForFunction(() => document.getElementById('verdict').hidden === false, null, { timeout: 30000 });
+await page.waitForFunction(() => !document.getElementById('dispute').disabled);
 check('票少只归档', (await verdict()).includes('有效票不足'), await verdict());
 check('票少按 5 票门槛', (await verdict()).includes('有效 3 票'), await verdict());
 check('票少无提示', (await noticeCount()) === 0);
@@ -55,6 +57,7 @@ check('演练达标按钮恢复描边', (await page.getAttribute('#pass', 'class
 // 4. Evidence conflict archives without a notice.
 await page.click('#dispute');
 await page.waitForFunction(() => document.getElementById('verdict').hidden === false, null, { timeout: 30000 });
+await page.waitForFunction(() => !document.getElementById('uncertain').disabled);
 check('证据分歧只归档', (await verdict()).includes('证据位置或线索有分歧'), await verdict());
 check('证据分歧用 5 票样本', (await verdict()).includes('有效 5 票'), await verdict());
 check('分歧无提示', (await noticeCount()) === 0);
@@ -62,6 +65,7 @@ check('分歧无提示', (await noticeCount()) === 0);
 // 5. Unsure majority keeps the question and marks it uncertain.
 await page.click('#uncertain');
 await page.waitForFunction(() => document.getElementById('verdict').hidden === false, null, { timeout: 30000 });
+await page.waitForFunction(() => !document.getElementById('search').disabled);
 check('多数无法判断保留并标记', (await verdict()).includes('多数无法判断'), await verdict());
 check('无法判断票数最多', (await verdict()).includes('无法判断 4 票'), await verdict());
 check('无法判断不挂提示', (await noticeCount()) === 0);

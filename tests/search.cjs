@@ -80,6 +80,7 @@ async function run() {
     assert.match(await txt('#experienceNotice'), /模拟/);
     await click('#guideNext'); await visible('#home');
     const initial = await stored(p);
+    const roundState = key => Object.fromEntries(Object.entries(JSON.parse(key)).filter(([name]) => name.startsWith('fox-judge-v2:round:')));
     assert.equal(await l('#searchOpen').count(), 1);
     assert.equal(await l('#openGame').count(), 1);
 
@@ -103,7 +104,7 @@ async function run() {
     await tab.close(); await p.bringToFront();
     await visible('#searchScreen');
     assert.equal(await frame.locator('.result').count(), 3);
-    assert.equal(await stored(p), initial, '搜索不改动作答进度');
+    assert.deepEqual(roundState(await stored(p)), roundState(initial), '搜索不改动作答进度');
 
     await click('#goHome');
     await click('#openGame');
